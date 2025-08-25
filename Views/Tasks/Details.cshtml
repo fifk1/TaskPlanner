@@ -1,0 +1,127 @@
+@model TaskPlanner.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Детали задачи";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2><i class="bi bi-card-text"></i> Информация о задаче</h2>
+        <hr />
+        
+        <div class="card">
+            <div class="card-header @(Model.IsCompleted ? "bg-success text-white" : "bg-primary text-white")">
+                <h4 class="mb-0">
+                    @Html.DisplayFor(model => model.Title)
+                    @if (Model.IsCompleted)
+                    {
+                        <span class="badge bg-light text-dark float-end">Выполнено</span>
+                    }
+                </h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.Description)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @Html.DisplayFor(model => model.Description)
+                        }
+                        else
+                        {
+                            <span class="text-muted">Описание отсутствует</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.Priority)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @for (int i = 0; i < Model.Priority; i++)
+                        {
+                            <i class="bi bi-star-fill text-warning"></i>
+                        }
+                        @switch (Model.Priority)
+                        {
+                            case 1:
+                                <span class="ms-2">Низкий</span>
+                                break;
+                            case 2:
+                                <span class="ms-2">Ниже среднего</span>
+                                break;
+                            case 3:
+                                <span class="ms-2">Средний</span>
+                                break;
+                            case 4:
+                                <span class="ms-2">Высокий</span>
+                                break;
+                            case 5:
+                                <span class="ms-2 text-danger fw-bold">Критический</span>
+                                break;
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.CreatedDate)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.CreatedDate.ToString("dd MMMM yyyy, HH:mm")
+                    </dd>
+                    
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.DueDate)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @if (Model.DueDate.HasValue)
+                        {
+                            <span class="@(Model.DueDate < DateTime.Now && !Model.IsCompleted ? "text-danger fw-bold" : "")">
+                                @Model.DueDate.Value.ToString("dd MMMM yyyy")
+                            </span>
+                            @if (Model.DueDate < DateTime.Now && !Model.IsCompleted)
+                            {
+                                <span class="text-danger ms-2">
+                                    <i class="bi bi-exclamation-triangle"></i> Просрочено!
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">Срок не установлен</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-3">
+                        Статус
+                    </dt>
+                    <dd class="col-sm-9">
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle"></i> Выполнено
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-clock"></i> В процессе
+                            </span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Редактировать
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Удалить
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Вернуться к списку
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

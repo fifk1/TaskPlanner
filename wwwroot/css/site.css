@@ -1,0 +1,109 @@
+/* Основные стили для планировщика задач */
+/* Автор: студент (для экзамена) */
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  /* Отступ снизу для футера */
+  margin-bottom: 60px;
+  background-color: #f8f9fa;
+}
+
+/* Стили для футера */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+  background-color: #fff;
+}
+
+/* Анимация для кнопок */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Стили для карточек */
+.card {
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Стили для таблицы задач */
+.table-hover tbody tr:hover {
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+
+/* Стили для приоритетов */
+.bi-star-fill {
+  font-size: 0.9rem;
+}
+
+/* Стили для навбара */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* Кастомные стили для форм */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Стили для валидации */
+.field-validation-error {
+  font-size: 0.875rem;
+}
+
+.input-validation-error {
+  border-color: #dc3545;
+}
+
+/* Анимация появления элементов */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table, .card {
+  animation: fadeIn 0.5s ease;
+}
+
+/* Медиа запросы для мобильных устройств */
+@media (max-width: 768px) {
+  .table {
+    font-size: 0.875rem;
+  }
+  
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    margin: 2px 0;
+  }
+}

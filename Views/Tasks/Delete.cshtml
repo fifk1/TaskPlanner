@@ -1,0 +1,79 @@
+@model TaskPlanner.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Удаление задачи";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Подтверждение удаления</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Вы уверены, что хотите удалить эту задачу?</p>
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle"></i> Это действие нельзя отменить!
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        @Html.DisplayNameFor(model => model.Title)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <strong>@Html.DisplayFor(model => model.Title)</strong>
+                    </dd>
+                    
+                    <dt class="col-sm-4">
+                        @Html.DisplayNameFor(model => model.Description)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @Html.DisplayFor(model => model.Description)
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-4">
+                        @Html.DisplayNameFor(model => model.Priority)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @for (int i = 0; i < Model.Priority; i++)
+                        {
+                            <i class="bi bi-star-fill text-warning"></i>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-4">
+                        Статус
+                    </dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success">Выполнено</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">В процессе</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <form asp-action="Delete" class="d-inline">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Да, удалить
+                    </button>
+                </form>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Отмена
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
